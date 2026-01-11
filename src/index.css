@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Enhanced Sudoku Solver Design System - Technical/Algorithm Theme */
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 220 26% 14%;
+    --foreground: 213 31% 91%;
+
+    /* Card and surface colors */
+    --card: 222 22% 16%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 222 22% 16%;
+    --popover-foreground: 213 31% 91%;
+
+    /* Primary theme - Deep Blue */
+    --primary: 213 73% 50%;
+    --primary-foreground: 220 26% 14%;
+    --primary-glow: 213 73% 65%;
+
+    /* Secondary - Teal accent */
+    --secondary: 191 73% 45%;
+    --secondary-foreground: 220 26% 14%;
+
+    /* Muted tones */
+    --muted: 220 26% 18%;
+    --muted-foreground: 213 20% 65%;
+
+    /* Accent - Bright cyan for highlights */
+    --accent: 180 100% 70%;
+    --accent-foreground: 220 26% 14%;
+
+    /* Success - Green for solved cells */
+    --success: 142 71% 45%;
+    --success-foreground: 220 26% 14%;
+    --success-glow: 142 71% 60%;
+
+    /* Warning - Amber for attempts */
+    --warning: 48 96% 53%;
+    --warning-foreground: 220 26% 14%;
+
+    /* Error - Red for conflicts */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 213 31% 91%;
+
+    /* UI elements */
+    --border: 220 26% 20%;
+    --input: 220 26% 20%;
+    --ring: 213 73% 50%;
+
+    /* Grid specific colors */
+    --grid-line: 220 26% 25%;
+    --grid-thick: 213 20% 65%;
+    --cell-given: 213 20% 65%;
+    --cell-user: 213 73% 65%;
+    --cell-solving: 48 96% 53%;
+    --cell-solved: 142 71% 45%;
+    --cell-conflict: 0 72% 51%;
+    --cell-hover: 213 73% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(213 73% 50%), hsl(213 73% 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(191 73% 45%), hsl(180 100% 70%));
+    --gradient-success: linear-gradient(135deg, hsl(142 71% 45%), hsl(142 71% 60%));
+    --gradient-bg: linear-gradient(135deg, hsl(220 26% 14%), hsl(222 22% 16%));
+
+    /* Shadows */
+    --shadow-glow: 0 0 20px hsl(213 73% 50% / 0.3);
+    --shadow-success: 0 0 15px hsl(142 71% 45% / 0.4);
+    --shadow-error: 0 0 15px hsl(0 72% 51% / 0.4);
+    --shadow-elevated: 0 8px 32px hsl(220 26% 14% / 0.5);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Custom animations and utilities */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px hsl(var(--primary) / 0.5); }
+    50% { box-shadow: var(--shadow-glow); }
+  }
+
+  @keyframes solving-pulse {
+    0%, 100% { 
+      background-color: hsl(var(--cell-solving) / 0.3);
+      transform: scale(1);
+    }
+    50% { 
+      background-color: hsl(var(--cell-solving) / 0.6);
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes success-flash {
+    0% { background-color: transparent; }
+    50% { background-color: hsl(var(--success) / 0.8); }
+    100% { background-color: hsl(var(--success) / 0.3); }
+  }
+
+  @keyframes conflict-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+  }
+
+  .sudoku-cell {
+    transition: var(--transition-smooth);
+    position: relative;
+  }
+
+  .sudoku-cell:hover {
+    box-shadow: var(--shadow-glow);
+    transform: scale(1.02);
+  }
+
+  .sudoku-cell.solving {
+    animation: solving-pulse 1s infinite;
+  }
+
+  .sudoku-cell.solved {
+    animation: success-flash 0.6s ease-out;
+  }
+
+  .sudoku-cell.conflict {
+    animation: conflict-shake 0.3s ease-in-out;
+    box-shadow: var(--shadow-error);
+  }
+
+  .grid-container {
+    background: var(--gradient-bg);
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
